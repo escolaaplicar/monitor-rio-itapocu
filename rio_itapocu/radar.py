@@ -123,6 +123,8 @@ def dbz_para_mm(dbz):
 def campo_mm(caminho):
     """Grade (dict (x,y)->mm/h) da região do recorte."""
     im = Image.open(caminho)
+    if im.mode != "P":  # a fonte às vezes manda quadros em tons de cinza (sem paleta)
+        im = im.convert("RGB")
     pal = im.getpalette()
     x0, y0 = px(REC_CALC[3], REC_CALC[0])
     x1, y1 = px(REC_CALC[1], REC_CALC[2])
@@ -130,7 +132,8 @@ def campo_mm(caminho):
     for y in range(int(y0), int(y1) + 1):
         for x in range(int(x0), int(x1) + 1):
             i = im.getpixel((x, y))
-            g[(x, y)] = dbz_para_mm(COR_DBZ.get(tuple(pal[3 * i:3 * i + 3])))
+            cor = tuple(pal[3 * i:3 * i + 3]) if pal else tuple(i[:3])
+            g[(x, y)] = dbz_para_mm(COR_DBZ.get(cor))
     return g
 
 
