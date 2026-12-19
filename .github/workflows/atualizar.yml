@@ -32,10 +32,21 @@ jobs:
 
       - name: Restaurar histórico (ramo estado)
         run: |
-          if git fetch --depth=1 origin estado 2>/dev/null; then
-            git --work-tree=rio_itapocu checkout FETCH_HEAD -- . || true
-            git reset -q
-          fi
+          # Se o ramo existe e não conseguimos baixá-lo, NÃO gravamos o estado no fim
+          # (senão o push --force apagaria o histórico, como em 19/12/2026 00:41Z).
+          ok=0
+          for tentativa in 1 2 3; do
+            if refs=$(git ls-remote --heads origin estado); then
+              if [ -z "$refs" ]; then ok=1; break; fi   # ramo ainda não existe: primeira execução
+              if git fetch --depth=1 origin estado && git --work-tree=rio_itapocu checkout FETCH_HEAD -- .; then
+                git reset -q
+                [ -s rio_itapocu/historico_reguas.csv ] && ok=1 && break
+              fi
+            fi
+            sleep 10
+          done
+          echo "ESTADO_OK=$ok" >> "$GITHUB_ENV"
+          [ "$ok" = 1 ] || echo "::warning::Histórico (ramo estado) não restaurado; o estado desta execução não será gravado."
 
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
@@ -50,6 +61,7 @@ jobs:
         run: python build_site.py
 
       - name: Guardar histórico da régua (ramo estado)
+        if: env.ESTADO_OK == '1'
         run: |
           mkdir -p /tmp/estado
           cp rio_itapocu/historico_reguas.csv /tmp/estado/ 2>/dev/null || true
