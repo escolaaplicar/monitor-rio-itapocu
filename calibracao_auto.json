@@ -1,0 +1,33 @@
+{
+ "aceita": true,
+ "hbv": {
+  "fc": 48.77555,
+  "beta": 3.03246,
+  "lp": 1,
+  "pet_mm_dia": 3.0,
+  "k0": 0.69697,
+  "k1": 0.2,
+  "k2": 0.00097,
+  "uzl": 13.43779,
+  "perc": 0.11484,
+  "sm_ini": 0.40419,
+  "lz_ini": 183.25447,
+  "nash_n": 3,
+  "nash_k": 2.73473,
+  "dias_aquecimento": 14
+ },
+ "curva": {
+  "K": 32.3567,
+  "H0": -0.4873,
+  "n": 1.4773
+ },
+ "resumo": {
+  "quando": "2027-01-02T09:22",
+  "horas_regua": 169,
+  "erro_atual_cm": 4.5,
+  "erro_novo_cm": 4.2,
+  "aceita": false,
+  "mantida_desde": "2027-01-02T03:16"
+ },
+ "descricao": "Recalibrado automaticamente em 2027-01-02T03:16 com 169 h de régua da Ponte Corupá; erro médio na régua 4.1 cm (antes 4.7 cm)."
+}
